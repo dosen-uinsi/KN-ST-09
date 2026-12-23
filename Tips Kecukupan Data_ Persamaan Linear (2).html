@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tips Kecukupan Data: Persamaan Linear</title>
+<meta name="claude:search" content="Slide interaktif berwarna tentang cara mengerjakan soal kecukupan data persamaan linear. Tiap ketukan membuka satu langkah, dengan tanda centang dan silang untuk tiap pernyataan, lalu jawaban A sampai E menyala.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6df;--card:#fff;--ink:#1d2350;--y:#ffd54a;--g:#c9f2d3;--r:#ffd3cf;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#141833;--card:#232850;--ink:#fff;--y:#8a6500;--g:#14603a;--r:#7d2b2b;color-scheme:dark}}
+*{box-sizing:inherit;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;display:flex;justify-content:center}
+main{width:min(100%,430px);height:100%;display:flex;flex-direction:column;padding:14px 18px}
+#bar{height:8px;border-radius:4px;background:var(--card)}#bar i{display:block;height:100%;border-radius:4px;background:#ff8a3d}
+#s{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px 0;text-align:center}
+h1{font-size:1.8rem;line-height:1.2;font-weight:800}
+div.c,div.y,div.g,div.r{background:var(--card);border-radius:18px;padding:12px;font-size:1.25rem;line-height:1.4}
+div.y{background:var(--y)}div.g{background:var(--g)}div.r{background:var(--r)}
+.o{display:flex;gap:6px}.o span{flex:1;border-radius:12px;background:var(--card);font-size:1.6rem;font-weight:800;padding:6px;opacity:.35}
+.o span.on{opacity:1;background:#ff8a3d;color:#1d2350}
+.n{animation:pop .3s}@keyframes pop{from{transform:scale(.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.n{animation:none}}
+nav{display:flex;gap:10px}
+button{font:800 1.15rem 'Baloo 2',system-ui,sans-serif;border:0;border-radius:16px;padding:12px 18px;background:var(--card);color:var(--ink);cursor:pointer}
+#n{flex:1;background:#ff8a3d;color:#1d2350}button:disabled{opacity:.35}
+.i{width:88px;height:88px;flex:none;margin:0 auto;border-radius:50%;background:var(--y);font-size:48px;line-height:88px;box-shadow:0 6px 0 #ff8a3d}
+div.c,div.y,div.g,div.r{border:2px solid #1d235022;box-shadow:0 4px 0 #1d235022}
+div.g{border-color:#22a866}div.r{border-color:#e0574d}
+#s>b{font-size:1.2rem}small{font-size:.95rem;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+<div id="bar"><i></i></div>
+<div id="s" aria-live="polite"></div>
+<nav><button id="b">Kembali</button><button id="n">Next</button></nav>
+</main>
+<script>
+const S=[
+['Cukup atau tidak? 🤔',['y','Tidak perlu cari jawabannya.<br>Cukup tahu <b>bisa dicari atau tidak</b>.'],['c','3 langkah saja:<br><b>Rapikan → Intip → Bandingkan</b>']],
+['Hafalkan ini dulu 🔑',['c','(1) ✅ (2) ❌ → <b>A</b>'],['c','(1) ❌ (2) ✅ → <b>B</b>'],['y','Sendiri ❌❌, digabung ✅ → <b>C</b>'],['g','(1) ✅ (2) ✅ → <b>D</b>'],['r','Sendiri ❌❌, digabung ❌ → <b>E</b>']],
+['1. Rapikan 🧹',['c','x = 2y − 1'],['y','menjadi <b>x − 2y = −1</b>'],['c','Huruf di kiri, angka di kanan, urutan x lalu y.']],
+['2. Intip yang ditanya 👀',['c','Ditanya: <b>x + y</b>'],['g','Ada 2x + 2y = 10?<br>Bagi 2: x + y = 5 ✅ <b>Cukup!</b>']],
+['3. Bandingkan ⚖️',['c','Soal: <b>x + y = 5</b>'],['r','2x + 2y = 10<br>Cuma dikali 2 (fotokopi) ❌'],['g','x − y = 1<br>Petunjuk baru ✅']],
+['Contoh 1',['c','Ditanya: <b>6a − 5b</b>'],['r','(1) 2a + b = 10<br>Bentuknya beda ❌'],['g','(2) 18a − 15b = 42<br>Bagi 3: 6a − 5b = 14 ✅'],['o','B']],
+['Contoh 2',['c','Soal: <b>2x + 3y = 12</b><br>Ditanya: x + y'],['r','(1) 4x + 6y = 24<br>Soal dikali 2, fotokopi ❌'],['r','(2) x = 6 − ³⁄₂y<br>Dirapikan: 2x + 3y = 12, fotokopi ❌'],['y','Digabung tetap satu petunjuk ❌'],['o','E']],
+['Contoh 3',['c','Soal: <b>x + 2y = 19</b><br>Ditanya: 2x − y'],['g','(1) 3x + y = 32<br>Petunjuk baru ✅'],['g','(2) x − 2y = −1<br>Petunjuk baru ✅'],['o','D']],
+['Contoh 4',['c','Ditanya: <b>4a + 2b</b>'],['g','(1) 2a + b = 7<br>Kali 2: 4a + 2b = 14 ✅'],['r','(2) a − b = 2<br>Bentuknya beda ❌'],['o','A']],
+['Contoh 5',['c','Ditanya: <b>x + y</b>'],['r','(1) 2x + y = 11<br>Sendirian belum bisa ❌'],['r','(2) x − y = 1<br>Sendirian belum bisa ❌'],['g','Digabung: x = 4, y = 3<br>x + y = 7 ✅'],['o','C']],
+['Contoh 6',['c','Soal: <b>x + y = 8</b><br>Ditanya: x − y'],['r','(1) 3x + 3y = 24<br>Soal dikali 3, fotokopi ❌'],['g','(2) y = 3<br>x = 5, jadi x − y = 2 ✅'],['o','B']],
+['Contoh 7: soal cerita',['c','Ditanya: harga <b>1 buku + 1 pena</b>'],['g','(1) 3 buku + 3 pena = Rp24.000<br>Bagi 3: Rp8.000 ✅'],['r','(2) 2 buku + 1 pena = Rp13.000<br>Jumlahnya tidak seimbang ❌'],['o','A']],
+['Contoh 8: trik jumlahkan',['c','Ditanya: <b>x + y</b>'],['r','(1) 2x + 3y = 13<br>Sendirian belum bisa ❌'],['r','(2) 3x + 2y = 12<br>Sendirian belum bisa ❌'],['g','Jumlahkan: 5x + 5y = 25<br>x + y = 5 ✅'],['o','C']],
+['Ingat! 🎯',['y','<b>Rapikan → Intip → Bandingkan</b>'],['c','Fotokopi = tidak membantu.<br>Petunjuk baru = bisa dihitung.'],['c','Khusus persamaan linear dua variabel.']]
+];
+const $=id=>document.getElementById(id);let i=0,k=1;
+function show(){
+const [h,...a]=S[i];
+const icon=['🤔','🔑','🧹','👀','⚖️','📘','📗','📙','📕','📒','📓','🛒','➕','🏆'][i];
+const M={A:'Hanya (1) yang cukup',B:'Hanya (2) yang cukup',C:'Harus digabung',D:'Masing-masing cukup',E:'Tetap tidak cukup'};
+$('s').innerHTML=`<small>${i+1} dari ${S.length}</small><div class="i">${icon}</div><h1>${h.replace(/ \p{Extended_Pictographic}.*$/u,'')}</h1>`+a.slice(0,k).map(([c,t],j)=>{const n=j==k-1?' n':'';
+return c=='o'?`<div class="o${n}">${[...'ABCDE'].map(l=>`<span class="${l==t?'on':''}">${l}</span>`).join('')}</div><b>${M[t]}</b>`:`<div class="${c}${n}">${t}</div>`}).join('');
+$('s').scrollTop=$('s').scrollHeight;
+$('bar').firstChild.style.width=(i+1)/S.length*100+'%';
+$('b').disabled=!i&&k==1;
+$('n').textContent=i==S.length-1&&k==a.length?'Ulangi':'Next';}
+$('n').onclick=()=>{if(k<S[i].length-1)k++;else{i=(i+1)%S.length;k=1}show()};
+$('b').onclick=()=>{if(k>1)k--;else if(i){i--;k=S[i].length-1}show()};
+show();
+</script>
+</body>
+</html>
